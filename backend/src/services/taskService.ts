@@ -6,7 +6,7 @@ export const getAllTasks = async (userId: number) => {
     where: { userId },
     include: {
       project: true,
-      user: true,
+      user: { select: { id: true, name: true, email: true } },
     },
   });
 };
