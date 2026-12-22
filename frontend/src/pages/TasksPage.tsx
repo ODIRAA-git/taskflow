@@ -7,9 +7,15 @@ import {
   updateTask,
   deleteTask,
 } from "../services/taskService";
+import type { Task } from "../services/taskService";
+
+type Column = {
+  title: string;
+  tasks: Task[];
+};
 
 export default function TasksPage() {
-  const [columns, setColumns] = useState([
+  const [columns, setColumns] = useState<Column[]>([
   {
     title: "To Do",
     tasks: [],

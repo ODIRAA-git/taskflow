@@ -7,9 +7,10 @@ import {
   deleteProject,
 } from "../services/projectService";
 import ProjectCard from "../components/ProjectCard";
+import type { Project } from "../types/project";
 
 export default function ProjectsPage() {
-  const [projects, setProjects] = useState<any[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
   const [projectName, setProjectName] = useState("");
 const [projectDescription, setProjectDescription] = useState("");
 const [editingProjectId, setEditingProjectId] = useState<number | null>(null);
@@ -100,7 +101,7 @@ useEffect(() => {
   onEdit={() => {
     setEditingProjectId(project.id);
     setProjectName(project.name);
-    setProjectDescription(project.description);
+    setProjectDescription(project.description ?? "");
   }}
   onDelete={async () => {
   try {
