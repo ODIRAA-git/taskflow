@@ -1,3 +1,4 @@
+
 import { Router } from "express";
 import {
   getProjects,
@@ -5,11 +6,13 @@ import {
   updateProject,
   deleteProject,
 } from "../controllers/projectController";
+import { authenticateToken } from "../middleware/authMiddleware";
 
 const router = Router();
 
-router.get("/", getProjects);
+router.use(authenticateToken);
 
+router.get("/", getProjects);
 router.post("/", createProject);
 router.put("/:id", updateProject);
 router.delete("/:id", deleteProject);

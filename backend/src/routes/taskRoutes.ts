@@ -1,3 +1,4 @@
+
 import { Router } from "express";
 import {
   getTasks,
@@ -5,8 +6,11 @@ import {
   updateTask,
   deleteTask,
 } from "../controllers/taskController";
+import { authenticateToken } from "../middleware/authMiddleware";
 
 const router = Router();
+
+router.use(authenticateToken);
 
 router.get("/", getTasks);
 router.post("/", createTask);

@@ -1,7 +1,9 @@
+import { apiFetch } from "./apiFetch";
+
 const API_URL = "http://localhost:5001/api/projects";
 
 export const getProjects = async () => {
-  const response = await fetch(API_URL);
+  const response = await apiFetch(API_URL);
 
   if (!response.ok) {
     throw new Error("Failed to fetch projects");
@@ -14,11 +16,8 @@ export const createProject = async (
   name: string,
   description: string
 ) => {
-  const response = await fetch(API_URL, {
+  const response = await apiFetch(API_URL, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify({
       name,
       description,
@@ -36,11 +35,8 @@ export const updateProject = async (
   name: string,
   description: string
 ) => {
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await apiFetch(`${API_URL}/${id}`, {
     method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify({
       name,
       description,
@@ -54,7 +50,7 @@ export const updateProject = async (
   return response.json();
 };
 export const deleteProject = async (id: number) => {
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await apiFetch(`${API_URL}/${id}`, {
     method: "DELETE",
   });
 

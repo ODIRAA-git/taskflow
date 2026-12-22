@@ -1,15 +1,10 @@
 import prisma from "../config/prisma";
 
-export const getAllProjects = async () => {
+export const getAllProjects = async (userId: number) => {
   return prisma.project.findMany({
+    where: { ownerId: userId },
     include: {
-      owner: {
-        select: {
-          id: true,
-          name: true,
-          email: true,
-        },
-      },
+      owner: { select: { id: true, name: true, email: true } },
       tasks: true,
     },
   });
@@ -17,25 +12,26 @@ export const getAllProjects = async () => {
 
 export const createProject = async (
   name: string,
+  userId: number,
   description?: string
 ) => {
   return prisma.project.create({
-    data: {
-      name,
-      description,
-      ownerId: 1, // Temporary until authentication
-    },
+   data: {
+  name,
+  ownerId: userId,
+  ...(description !== undefined && { description }),
+},
   });
 };
+
 export const updateProject = async (
   id: number,
+  userId: number,
   name: string,
   description?: string
 ) => {
-  const existingProject = await prisma.project.findUnique({
-    where: {
-      id,
-    },
+  const existingProject = await prisma.project.findFirst({
+    where: { id, ownerId: userId },
   });
 
   if (!existingProject) {
@@ -45,29 +41,24 @@ export const updateProject = async (
   }
 
   return prisma.project.update({
-    where: {
-      id,
-    },
+    where: { id },
     data: {
-      name,
-      description,
-    },
+  name,
+  ...(description !== undefined && { description }),
+},
   });
 };
-export const deleteProject = async (id: number) => {
-  try {
-    return await prisma.project.delete({
-      where: {
-        id,
-      },
-    });
-  } catch (error: any) {
-    if (error?.code === "P2025") {
-      const notFoundError = new Error("Project not found");
-      notFoundError.name = "ProjectNotFoundError";
-      throw notFoundError;
-    }
 
+export const deleteProject = async (id: number, userId: number) => {
+  const existingProject = await prisma.project.findFirst({
+    where: { id, ownerId: userId },
+  });
+
+  if (!existingProject) {
+    const error = new Error("Project not found");
+    error.name = "ProjectNotFoundError";
     throw error;
   }
+
+  return prisma.project.delete({ where: { id } });
 };
