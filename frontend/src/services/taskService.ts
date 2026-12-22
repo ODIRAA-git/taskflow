@@ -1,3 +1,5 @@
+import { apiFetch } from "./apiFetch";
+
 const API_URL = "http://localhost:5001/api/tasks";
 
 export type Task = {
@@ -10,7 +12,7 @@ export type Task = {
 };
 
 export const getTasks = async (): Promise<Task[]> => {
-  const response = await fetch(API_URL);
+  const response = await apiFetch(API_URL);
 
   if (!response.ok) {
     throw new Error("Failed to fetch tasks");
@@ -25,11 +27,8 @@ export const createTask = async (
   status: string,
   projectId?: number
 ): Promise<Task> => {
-  const response = await fetch(API_URL, {
+  const response = await apiFetch(API_URL, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify({
       title,
       priority,
@@ -52,11 +51,8 @@ export const updateTask = async (
   status: string,
   projectId?: number
 ): Promise<Task> => {
-  const response = await fetch(API_URL + "/" + id, {
+  const response = await apiFetch(API_URL + "/" + id, {
     method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify({
       title,
       priority,
@@ -73,7 +69,7 @@ export const updateTask = async (
 };
 
 export const deleteTask = async (id: number): Promise<void> => {
-  const response = await fetch(API_URL + "/" + id, {
+  const response = await apiFetch(API_URL + "/" + id, {
     method: "DELETE",
   });
 
