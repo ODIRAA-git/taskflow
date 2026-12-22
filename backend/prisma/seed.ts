@@ -1,3 +1,4 @@
+import bcrypt from "bcryptjs";
 import prisma from "../src/config/prisma";
 
 async function main() {
@@ -12,7 +13,7 @@ async function main() {
       data: {
         name: "Demo User",
         email: "demo@taskflow.com",
-        password: "temporary-password",
+        password: await bcrypt.hash("temporary-password", 12),
       },
     });
 
